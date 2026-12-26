@@ -10,7 +10,7 @@
 
 转学第一天，你误打误撞推开了旧教学楼 304 的门。距离校园英语节 *English Night* 还有 14 天——三位性格迥异的英语社伙伴、一份快要被取消的企划，还有一句等你亲口说出的英文。
 
-![句点物语首页](docs/screenshots/02-home.png)
+![句点物语 · 把英语，说成你的故事](docs/screenshots/16-promo-cover-16x9.png)
 
 ## 这是什么？
 
@@ -258,7 +258,7 @@ src/
 public/                    PWA manifest、Service Worker、图标
 public/scenes/             8 张原创氛围场景（512×980，PWA 离线预缓存）
 public/characters/         11 张半身立绘与头像（WebP，PWA 离线预缓存）
-docs/screenshots/          手机端截图
+docs/screenshots/          手机端截图 + 宣传封面（15-promo-cover-3x4.png / 16-promo-cover-16x9.png）
 docs/PROMO.md              宣传文案（一句话 / 朋友圈 / 小红书 / 视频简介 / 诚实说明）
 docs/SUPPORT.md            爱发电赞助说明：用途、透明承诺、未成年人提示
 .github/FUNDING.yml         GitHub Sponsor 按钮（custom 指向爱发电）

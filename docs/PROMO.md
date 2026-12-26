@@ -98,6 +98,8 @@ GitHub topics：`english-learning` `galgame` `visual-novel` `react` `vite` `pwa`
 
 ## 10. 配图建议（按顺序）
 
+- **宣传封面**：`docs/screenshots/15-promo-cover-3x4.png`（1080×1440，小红书/朋友圈） · `docs/screenshots/16-promo-cover-16x9.png`（1280×720，B站/视频）
+
 1. `docs/screenshots/02-home.png` — 首页与酒馆入口（封面首选）
 2. `docs/screenshots/03-story-choice.png` — 视觉小说选择时刻
 3. `docs/screenshots/09-tavern.png` / `10-tavern-chat.png` — 句点酒馆与桌边闲话
