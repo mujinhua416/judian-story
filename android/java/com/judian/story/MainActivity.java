@@ -123,7 +123,7 @@ public class MainActivity extends Activity {
         settings.setSupportMultipleWindows(false);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
-        settings.setUserAgentString(settings.getUserAgentString() + " JudianAndroid/1.0.0");
+        settings.setUserAgentString(settings.getUserAgentString() + " JudianAndroid/1.0.1");
         webView.addJavascriptInterface(new Bridge(), "JudianNative");
 
         webView.setWebViewClient(new WebViewClient() {

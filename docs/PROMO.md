@@ -3,7 +3,8 @@
 > 一句话：**把英语，说成你的故事。**
 
 **仓库**：https://github.com/mujinhua416/judian-story
-**Android 下载**：https://github.com/mujinhua416/judian-story/releases/tag/v1.0.0
+**Android 下载**：https://github.com/mujinhua416/judian-story/releases/tag/v1.0.1
+**支持项目**：https://afdian.com/a/mujinhua416
 
 ---
 
@@ -106,4 +107,8 @@ GitHub topics：`english-learning` `galgame` `visual-novel` `react` `vite` `pwa`
 
 ---
 
-项目地址：https://github.com/mujinhua416/judian-story · 下载：https://github.com/mujinhua416/judian-story/releases/tag/v1.0.0
+项目地址：https://github.com/mujinhua416/judian-story · 下载：https://github.com/mujinhua416/judian-story/releases/tag/v1.0.1 · 支持：https://afdian.com/a/mujinhua416
+
+## 11. 支持项目（可选加在帖尾）
+
+> 如果这个项目让你多开口说了一句英语，欢迎到爱发电请作者喝一杯无酒精特调：[afdian.com/a/mujinhua416](https://afdian.com/a/mujinhua416)。赞助完全自愿，不解锁任何功能、不改变 MIT 开源许可；未成年人请在监护人同意下支持。

@@ -1,5 +1,5 @@
 /* 句点物语 Service Worker · 离线缓存构建产物（不缓存翻译和 AI 请求） */
-const CACHE = 'judian-story-shell-v8';
+const CACHE = 'judian-story-shell-v9';
 const SCENES = ['gate', 'clubroom', 'classroom', 'rooftop', 'library', 'studio', 'stage', 'night'].map((name) => `./scenes/${name}.jpg`);
 const PORTRAITS = ['zhixia', 'yuan', 'suyao', 'player-short', 'player-short-avatar', 'player-bob', 'player-bob-avatar', 'player-ponytail', 'player-ponytail-avatar', 'player-buns', 'player-buns-avatar'].map((name) => `./characters/${name}.webp`);
 const CORE = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icon-192.png', './icon-512.png', ...SCENES, ...PORTRAITS];

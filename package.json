@@ -1,7 +1,7 @@
 {
   "name": "judian-story",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "license": "MIT",
   "description": "句点物语 · 一部可以玩的免费开源校园英语 Galgame（高中英语学习 PWA）",
@@ -50,5 +50,6 @@
   "bugs": {
     "url": "https://github.com/mujinhua416/judian-story/issues"
   },
-  "author": "mujinhua416"
+  "author": "mujinhua416",
+  "funding": "https://afdian.com/a/mujinhua416"
 }

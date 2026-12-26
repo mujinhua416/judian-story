@@ -1,5 +1,13 @@
 # 版本记录
 
+## v1.0.1 · 2026-12-26
+
+- 新增「支持句点物语」入口：设置页、档案页、README 与 `docs/SUPPORT.md`，统一指向爱发电（https://afdian.com/a/mujinhua416）。
+- 新增 `.github/FUNDING.yml`（GitHub Sponsor 按钮 custom 链接到爱发电）与 `package.json` funding 字段。
+- 补充 `docs/SUPPORT.md`：赞助用途、透明承诺、未成年人提示与「赞助不解锁功能、不改 MIT」。
+- 修复档案页「关于句点物语」遗留的 v0.1.0 版本号，统一为 v1.0.1。
+- 版本：Web / Android `1.0.1`，Android versionCode `10001`，SW 缓存 `judian-story-shell-v9`。
+
 ## v1.0.0 · 正式版（2026-12-26）
 
 **主题与界面**

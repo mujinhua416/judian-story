@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Check, ChevronRight, Download, Info, Palette, RotateCcw, Save, Settings2, ShieldCheck, Smartphone, Sparkles, Trash2, UserRound, Volume2 } from 'lucide-react';
+import { ArrowLeft, Check, ChevronRight, Download, Heart, Info, Palette, RotateCcw, Save, Settings2, ShieldCheck, Smartphone, Sparkles, Trash2, UserRound, Volume2 } from 'lucide-react';
 import { BottomSheet } from '../components/BottomSheet';
 import { useProgress } from '../lib/useProgress';
 import { useToast } from '../components/Toast';
@@ -8,6 +8,7 @@ import { engineLabel, loadEngineConfig } from '../lib/translator';
 import { isNativeMobileShell } from '../lib/speech';
 import type { Accent } from '../types';
 import { THEME_PRESETS, getThemeColors, loadTheme } from '../lib/theme';
+import { SUPPORT_URL } from '../data/support';
 
 interface InstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -66,7 +67,7 @@ export function SettingsPage() {
 
   return (
     <div className="settings-page page-enter">
-      <div className="lesson-topbar"><button className="icon-btn" onClick={() => navigate('/me')} aria-label="返回我的主页"><ArrowLeft size={21} /></button><span>设置 · 我的档案</span><span className="lesson-done-pill ghost">v1.0.0</span></div>
+      <div className="lesson-topbar"><button className="icon-btn" onClick={() => navigate('/me')} aria-label="返回我的主页"><ArrowLeft size={21} /></button><span>设置 · 我的档案</span><span className="lesson-done-pill ghost">v1.0.1</span></div>
       <div className="settings-body page-pad">
         <header className="settings-head"><p className="eyebrow"><Settings2 size={13} /> SETTINGS</p><h1>调成你喜欢的样子。</h1><p>这些设置只影响这台设备上的体验，随时可以改。</p></header>
 
@@ -102,6 +103,12 @@ export function SettingsPage() {
           <p className="settings-hint">{nativeShell ? '朗读与跟读识别由系统语音服务提供；首次使用跟读时会请求麦克风授权。' : '如果没有弹出安装提示：iPhone 用 Safari 的「分享 → 添加到主屏幕」；Android Chrome 用菜单里的「安装应用」。'}</p>
         </section>
 
+        <section className="settings-card support-card">
+          <div className="settings-card-head"><span className="settings-icon tone-coral"><Heart size={19} /></span><div><h2>支持句点物语</h2><p>如果它让英语多了一点温度，欢迎请作者喝一杯无酒精特调。赞助完全自愿，不解锁任何功能。</p></div></div>
+          <a className="btn btn-ink btn-wide support-cta" href={SUPPORT_URL}><Heart size={17} /> 去爱发电支持句点</a>
+          <p className="settings-hint">爱发电会打开外部网页 / 应用。支持会优先用于原创剧情与美术、语音与服务器、测试设备；未成年人请在监护人同意下支持。详细说明见 docs/SUPPORT.md。</p>
+        </section>
+
         <section className="settings-card danger-card">
           <div className="settings-card-head"><span className="settings-icon tone-yellow"><RotateCcw size={19} /></span><div><h2>重置与重新开始</h2><p>进度只存在这台设备。清除数据后无法恢复。</p></div></div>
           <button className="settings-danger-row" onClick={() => setResetKind('learning')}><span><strong>清空学习进度</strong><small>经验、故事、错题、收藏清零；保留昵称和设置</small></span><ChevronRight size={18} /></button>
@@ -113,7 +120,7 @@ export function SettingsPage() {
           <div><h2>免费、开源，没有隐藏收费</h2><p>句点物语以 MIT License 开源。没有广告、没有内购、没有 VIP。所有学习进度只保存在这台设备上，不需要账号，也不会上传到句点的服务器。</p><p className="about-small"><Info size={13} /> 翻译功能需要联网；使用免费公共翻译时，文本会发送给 MyMemory。AI 引擎的 Key 也只存储在本机。</p></div>
         </section>
 
-        <p className="fineprint center">句点物语 · 放课后的英语社 · v1.0.0</p>
+        <p className="fineprint center">句点物语 · 放课后的英语社 · v1.0.1</p>
       </div>
 
       <BottomSheet open={resetKind !== null} onClose={() => setResetKind(null)} title={resetKind === 'learning' ? '清空学习进度？' : '重新开始整段故事？'}>

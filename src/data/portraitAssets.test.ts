@@ -21,6 +21,6 @@ describe('AI-assisted portrait assets', () => {
   it('lists every portrait in the service worker precache', () => {
     const sw = fs.readFileSync(path.join(process.cwd(), 'public', 'sw.js'), 'utf8');
     for (const name of PORTRAITS) expect(sw, `${name} should be precached`).toContain(`'${name}'`);
-    expect(sw).toContain('judian-story-shell-v8');
+    expect(sw).toContain('judian-story-shell-v9');
   });
 });

@@ -2,9 +2,9 @@
 
 > 一部可以玩的校园英语 Galgame · 面向高中生的免费开源英语学习 PWA
 >
-> **v1.0.0 正式版** · 2.1 美术 · 句点酒馆 · 声线工坊 · 主题工坊 · 自定义立绘
+> **v1.0.1 正式版** · 2.1 美术 · 句点酒馆 · 声线工坊 · 主题工坊 · 自定义立绘 · 支持爱发电
 >
-> **开源仓库**：[mujinhua416/judian-story](https://github.com/mujinhua416/judian-story) · **Android 下载**：[v1.0.0 正式版 APK](https://github.com/mujinhua416/judian-story/releases/tag/v1.0.0) · **宣传文案**：[docs/PROMO.md](docs/PROMO.md)
+> **开源仓库**：[mujinhua416/judian-story](https://github.com/mujinhua416/judian-story) · **Android 下载**：[v1.0.1 正式版 APK](https://github.com/mujinhua416/judian-story/releases/tag/v1.0.1) · **宣传文案**：[docs/PROMO.md](docs/PROMO.md) · **支持项目**：[爱发电](https://afdian.com/a/mujinhua416)
 
 **把长难句拆成经验值，把「不敢开口」练成一句台词。**
 
@@ -21,7 +21,7 @@
 - 默认翻译使用 MyMemory 免费公共接口；不联网时，手写精讲示例和离线拆句引擎仍然可用
 - **句点酒馆**：把喜欢的角色请进酒馆，用英语自由聊天或玩预置桌边闲话，AI 会回你、帮你改表达；还能接上自己的 **RVC × IndexTTS 声线**
 - 可安装为 PWA：首次打开后，应用外壳、故事、课程与题库会被浏览器缓存，断网也能继续学（语音识别和翻译本身需要联网）
-- **v1.0.0 正式版**：在 v0.3.0 的句点酒馆、RVC × IndexTTS 声线工坊、自定义立绘上传之上，加入**主题工坊（4 个预设 + 自定义配色）**、更简约流畅的悬浮底部导航与点击反馈，并修复快速连点答题时的滚动抢跑与 Android aapt2 打包 404；Android APK 见 [docs/ANDROID.md](docs/ANDROID.md) / [CHANGELOG.md](CHANGELOG.md)
+- **v1.0.1 正式版**：在 v1.0.0（主题工坊、悬浮底部导航与点击反馈、酒馆、声线工坊）基础上，新增「支持句点物语」爱发电入口（README、设置页、档案页），并修复档案页遗留的旧版本号；Android APK 见 [docs/ANDROID.md](docs/ANDROID.md) / [CHANGELOG.md](CHANGELOG.md)
 
 ## 你可以玩到什么？
 
@@ -139,7 +139,7 @@
 
 ![声线工坊：RVC × IndexTTS](docs/screenshots/11-voicelab.png)
 
-### 10. 主题工坊与更轻的界面（v1.0.0 正式版）
+### 10. 主题工坊与更轻的界面（v1.0.0 起）
 
 > 入口：我的 → 设置 →「打开主题工坊」，或 `#/theme`。换主题只改界面，不动学习进度与故事。
 
@@ -260,6 +260,9 @@ public/scenes/             8 张原创氛围场景（512×980，PWA 离线预缓
 public/characters/         11 张半身立绘与头像（WebP，PWA 离线预缓存）
 docs/screenshots/          手机端截图
 docs/PROMO.md              宣传文案（一句话 / 朋友圈 / 小红书 / 视频简介 / 诚实说明）
+docs/SUPPORT.md            爱发电赞助说明：用途、透明承诺、未成年人提示
+.github/FUNDING.yml         GitHub Sponsor 按钮（custom 指向爱发电）
+src/data/support.ts         支持链接常量
 docs/ART_DIRECTION.md      2.0→2.1 美术方向、参考来源与 AI 插画说明
 docs/SCENE_PROMPTS.md      8 张场景插画的提示词与生成记录
 docs/PORTRAIT_PROMPTS.md   3 位伙伴 + 4 套主角立绘的提示词与抠图处理
@@ -294,3 +297,14 @@ scripts/fix-apk-asset-paths.py  Windows aapt2 反斜杠资源路径修复（打�
 如果「句点物语」让你在某个放学后的傍晚，第一次主动说出了一句英文——那这个项目就值得了。
 
 如果它打动了你，欢迎在 GitHub 点一颗 Star，或把 [docs/PROMO.md](docs/PROMO.md) 里的宣传文案分享给同样在学英语的人。
+
+## 支持句点物语
+
+如果「句点物语」让你多开口说了一句英语，欢迎通过**爱发电**请作者喝一杯无酒精特调：[afdian.com/a/mujinhua416](https://afdian.com/a/mujinhua416)。
+
+- 赞助完全自愿，**不会解锁任何功能**，也不改变 MIT 开源许可；现有功能继续免费。
+- 支持会优先用于原创剧情与美术、语音与服务器成本、测试设备与持续维护。
+- 未成年人请在监护人同意下支持；详细说明、透明承诺与其他支持方式见 [docs/SUPPORT.md](docs/SUPPORT.md)。
+- 不想花钱也可以：点一个 Star、提 Issue / PR，或者把项目分享给正在为英语发愁的人。
+
+> 注：GitHub Sponsors 目前不支持中国大陆个人收款，所以支持渠道以爱发电为主；仓库已配置 `.github/FUNDING.yml` 指向爱发电。

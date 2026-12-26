@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { SUPPORT_URL } from '../data/support';
 import { BookOpen, Bookmark, ChevronDown, ChevronRight, Flame, Heart, Mic, Settings, Sparkles, Star, Target, Trash2, Trophy, Volume2 } from 'lucide-react';
 import { useProgress } from '../lib/useProgress';
 import { useToast } from '../components/Toast';
@@ -126,7 +127,8 @@ export function ProfilePage() {
 
       <section className="profile-links">
         <a href="#/settings" className="profile-link"><span><Settings size={18} /><strong>偏好设置</strong><small>每日目标、发音、重置进度</small></span><ChevronRight size={18} /></a>
-        <a href="#/settings" className="profile-link"><span><Bookmark size={18} /><strong>关于句点物语</strong><small>免费开源 · 数据只在本机 · v0.1.0</small></span><ChevronRight size={18} /></a>
+        <a href="#/settings" className="profile-link"><span><Bookmark size={18} /><strong>关于句点物语</strong><small>免费开源 · 数据只在本机 · v1.0.1</small></span><ChevronRight size={18} /></a>
+        <a href={SUPPORT_URL} className="profile-link support-profile-link"><span><Heart size={18} /><strong>支持句点物语</strong><small>喜欢它？去爱发电请作者喝杯无酒精特调 · 不解锁功能</small></span><ChevronRight size={18} /></a>
       </section>
       <p className="fineprint center">把英语，玩成你的拿手好戏。</p>
     </div>
