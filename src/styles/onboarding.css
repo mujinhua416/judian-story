@@ -1,0 +1,48 @@
+/* onboarding */
+.onboarding-screen { position: relative; width: 100%; max-width: 480px; min-height: 100dvh; margin: 0 auto; overflow: hidden; background: var(--paper); }
+.onboarding-welcome { display: flex; flex-direction: column; padding: 20px 22px calc(18px + env(safe-area-inset-bottom)); background: #f8f2de; }
+.onboarding-sun { position: absolute; top: -185px; right: -140px; width: 430px; height: 430px; border-radius: 50%; background: radial-gradient(circle at 42% 48%, #fff4b8 0, #ffd65a 42%, rgba(255, 214, 90, 0) 72%); opacity: 0.9; pointer-events: none; }
+.onboarding-grid { position: absolute; inset: 0; pointer-events: none; opacity: 0.38; background-image: linear-gradient(rgba(22, 33, 27, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 33, 27, 0.07) 1px, transparent 1px); background-size: 28px 28px; -webkit-mask-image: linear-gradient(to bottom, black, transparent 62%); mask-image: linear-gradient(to bottom, black, transparent 62%); }
+.onboarding-brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; }
+.onboarding-brand div { display: flex; flex-direction: column; line-height: 1.02; }
+.onboarding-brand strong { font-family: var(--font-cn); font-size: 17px; font-weight: 900; letter-spacing: 0.02em; }
+.onboarding-brand span:not(.ono-tag) { margin-top: 4px; font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.12em; }
+.ono-tag { margin-left: auto; padding: 5px 8px; border: 1.5px solid var(--ink); border-radius: 999px; background: rgba(255, 253, 245, 0.65); font-size: 9px; font-weight: 800; letter-spacing: 0.05em; white-space: nowrap; }
+.ono-hero { position: relative; z-index: 1; margin-top: 28px; }
+.live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 2px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 4px rgba(255, 122, 89, 0.17); animation: pulseDot 2s ease-in-out infinite; }
+@keyframes pulseDot { 50% { box-shadow: 0 0 0 7px rgba(255, 122, 89, 0.04); } }
+.ono-hero h1 { margin: 13px 0 16px; font-family: var(--font-cn); font-size: clamp(36px, 10vw, 45px); font-weight: 900; line-height: 1.17; letter-spacing: -0.035em; }
+.ono-hero h1 em { color: var(--coral); font-family: var(--font-display); font-style: italic; font-weight: 800; letter-spacing: -0.01em; }
+.marker { position: relative; display: inline-block; z-index: 1; }
+.marker::after { content: ''; position: absolute; z-index: -1; left: -4px; right: -4px; bottom: 4px; height: 14px; border-radius: 4px; background: var(--lime); transform: rotate(-1.4deg); }
+.ono-lead { max-width: 390px; margin-bottom: 18px; color: #455447; font-size: 13.5px; line-height: 1.85; }
+.ono-actions { display: flex; flex-direction: column; align-items: stretch; gap: 9px; }
+.ono-actions .text-link { align-self: center; color: var(--ink); font-size: 12px; text-decoration: none; opacity: 0.8; }
+.ono-cast { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 8px; margin: 20px 0 10px; padding-top: 8px; }
+.ono-cast-card { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0; border: 0; background: transparent; text-align: center; transition: transform 0.2s ease; }
+.ono-cast-card:active { transform: translateY(3px) rotate(-1deg); }
+.ono-cast-card.cast-1 { --tone-soft: var(--coral-soft); } .ono-cast-card.cast-2 { --tone-soft: var(--sky-soft); } .ono-cast-card.cast-3 { --tone-soft: var(--violet-soft); }
+.ono-cast-art { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 132px; overflow: hidden; border: 2px solid var(--ink); border-radius: 17px 17px 13px 13px; background: var(--tone-soft); box-shadow: 0 3px 0 var(--ink); }
+.ono-cast-art .character-sprite { width: 100%; height: 100%; padding-top: 4px; }
+.ono-cast-card.cast-2 { transform: translateY(-7px); } .ono-cast-card.cast-3 { transform: translateY(3px); }
+.ono-cast-label { display: flex; flex-direction: column; gap: 1px; margin-top: 8px; } .ono-cast-label strong { font-family: var(--font-cn); font-size: 12.5px; font-weight: 900; } .ono-cast-label span { font-family: var(--font-display); font-size: 11.5px; font-style: italic; color: var(--muted); }
+.ono-sticker { position: absolute; top: -7px; right: 0; display: flex; align-items: center; gap: 3px; padding: 5px 8px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--lime); font-size: 9.5px; font-weight: 900; box-shadow: 0 2px 0 var(--ink); transform: rotate(4deg); }
+.ono-points { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; } .ono-points li { display: flex; align-items: center; gap: 4px; padding: 5px 8px; border-radius: 999px; background: rgba(255, 253, 245, 0.72); border: 1px solid var(--line); color: #4f5e52; font-size: 10px; font-weight: 700; }
+.ono-foot { position: relative; z-index: 1; margin-top: auto; padding-top: 15px; color: var(--muted); font-size: 10px; line-height: 1.75; text-align: center; } .ono-foot svg { display: inline-block; vertical-align: -2px; margin-right: 2px; }
+
+.onboarding-setup { display: flex; flex-direction: column; padding: 20px 22px calc(22px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, #f5eedb 0%, #f1e9d5 100%); overflow-y: auto; }
+.setup-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .setup-top .text-link { text-decoration: none; font-size: 12px; color: var(--muted); } .setup-top .ono-tag { margin-left: 0; }
+.setup-head { margin-top: 30px; } .setup-head h1 { margin: 9px 0 9px; font-family: var(--font-cn); font-size: 33px; font-weight: 900; line-height: 1.2; letter-spacing: -0.035em; } .setup-head h1 em { color: var(--coral); font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 0.92em; letter-spacing: -0.01em; } .setup-head > p:last-child { max-width: 350px; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+.setup-form { display: flex; flex-direction: column; gap: 21px; margin-top: 21px; }
+.field { display: flex; flex-direction: column; gap: 7px; } .field-label { display: block; font-family: var(--font-cn); font-size: 12px; font-weight: 900; color: var(--ink); letter-spacing: 0.01em; }
+.name-input-wrap { display: flex; align-items: center; gap: 4px; height: 58px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 17px; background: var(--card); box-shadow: 0 3px 0 var(--ink); } .name-prefix, .name-suffix { flex: none; color: var(--muted); font-size: 12px; font-weight: 700; } .name-input-wrap input { flex: 1; min-width: 0; padding: 0 4px; border: 0; background: transparent; font-family: var(--font-cn); font-size: 22px; font-weight: 900; line-height: 1; }
+.goal-options { display: flex; flex-direction: column; gap: 8px; margin-top: 1px; }
+.goal-option { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 15px; background: var(--card); text-align: left; transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease; }
+.goal-option:active { transform: scale(0.99); } .goal-option.active { border-color: var(--ink); background: var(--lime-soft); box-shadow: 0 3px 0 var(--ink); }
+.goal-radio { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--card); color: var(--lime); } .goal-option.active .goal-radio { background: var(--solid); }
+.goal-option > span:nth-child(2) { display: flex; flex-direction: column; gap: 1px; min-width: 0; } .goal-option strong { font-size: 13px; font-weight: 800; } .goal-option small { color: var(--muted); font-size: 10.5px; } .goal-option em { margin-left: auto; font-size: 12px; font-weight: 900; font-style: normal; white-space: nowrap; }
+.setup-cta { margin-top: 20px; flex: none; } .setup-note { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 10px; color: var(--muted); font-size: 10px; text-align: center; }
+
+@media (max-height: 760px) {
+  .ono-hero { margin-top: 17px; } .ono-hero h1 { margin: 8px 0 10px; font-size: 35px; } .ono-lead { font-size: 12px; line-height: 1.7; margin-bottom: 12px; } .ono-cast { margin-top: 12px; margin-bottom: 4px; } .ono-cast-art { height: 98px; } .ono-cast-label { margin-top: 5px; } .ono-points { display: none; } .setup-head { margin-top: 17px; } .setup-head h1 { font-size: 29px; } .setup-form { gap: 14px; margin-top: 14px; } .goal-option { padding: 8px 10px; } }
+@media (max-width: 365px) { .onboarding-welcome, .onboarding-setup { padding-left: 17px; padding-right: 17px; } .ono-hero h1 { font-size: 34px; } .ono-cast-art { height: 112px; } }

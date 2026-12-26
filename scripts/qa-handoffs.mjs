@@ -1,0 +1,13 @@
+import { launch, newPage, buildSeed, setState, gotoTab, shot, noErrors } from './qa-helpers.mjs';
+const browser=await launch(); const page=await newPage(browser);
+await setState(page, buildSeed()); await gotoTab(page,'/home');
+const quote=(await page.locator('.quote-en').innerText()).replace(/^“|”$/g,'').trim();
+await page.locator('.quote-link').click(); await page.waitForSelector('.lab-result',{timeout:10000}); await page.waitForTimeout(250);
+console.log('quote draft auto-ran:', quote.slice(0,60), '| textarea:', (await page.locator('#lab-input').inputValue()).slice(0,60), '| badge:', await page.locator('.source-badge').innerText());
+const labDraft=await page.evaluate(()=>JSON.parse(localStorage.getItem('judian.progress.v1')).labDraft); console.log('labDraft cleared:', labDraft===null);
+await gotoTab(page,'/me'); await page.locator('.saved-actions button').filter({hasText:'再拆'}).first().click(); await page.waitForSelector('.lab-result',{timeout:10000}); await page.waitForTimeout(250);
+console.log('bookmark to lab:', (await page.locator('#lab-input').inputValue()).slice(0,70), '| badge:', await page.locator('.source-badge').innerText());
+await gotoTab(page,'/me'); await page.locator('.saved-actions button').filter({hasText:'跟读'}).first().click(); await page.waitForSelector('.voice-page'); await page.waitForTimeout(250);
+console.log('bookmark to voice:', (await page.locator('.voice-english').innerText()).slice(0,80), '| first chip:', (await page.locator('.voice-script-chip').first().innerText()).replace(/\n+/g,' / ').slice(0,80));
+console.log('errors', JSON.stringify(page._errors.slice(0,8)));
+await browser.close();

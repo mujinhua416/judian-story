@@ -1,0 +1,27 @@
+/* ============================================================
+   2.1 立绘升级：AI 辅助原创半身插画（透明 WebP）
+   ============================================================ */
+.character-sprite { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.26)); transition: filter 0.3s ease, opacity 0.3s ease; }
+.story-sprite-wrap .character-sprite { width: 100%; height: 100%; }
+.story-hero-sprite { filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.36)); }
+.story-hero-sprite .character-sprite { filter: none; }
+.story-end-sprite .character-sprite { filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.3)); }
+.ono-cast-art .character-sprite { width: 100%; height: 100%; margin: 0 auto; padding-top: 0; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 10px 16px rgba(27, 39, 34, 0.16)); }
+.story-sprite-wrap.is-away .character-sprite { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.26)) saturate(0.85) brightness(0.92); }
+
+.player-avatar { overflow: hidden; }
+.player-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.player-sprite { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 16px 24px rgba(27, 39, 34, 0.22)); }
+.studio-preview-art .player-sprite { width: 100%; height: 100%; }
+
+.portrait-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.portrait-option { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 2px 8px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 252, 245, 0.64); text-align: center; color: var(--muted); transition: background 0.18s ease, border-color 0.18s ease; }
+.portrait-option strong { font-family: var(--font-serif-cn); font-size: 10.5px; font-weight: 700; line-height: 1.3; color: var(--ink); white-space: nowrap; }
+.portrait-option small { font-size: 8px; line-height: 1.3; color: var(--muted-light); white-space: nowrap; }
+.portrait-option .player-avatar { border-width: 1px; box-shadow: 0 4px 9px rgba(27, 39, 34, 0.12); margin-bottom: 2px; }
+.portrait-option.active { border-color: rgba(28, 41, 35, 0.58); background: var(--lime-soft); }
+.portrait-option.active .player-avatar { border-color: var(--ink); }
+.portrait-check { position: absolute; top: 5px; right: 5px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--solid); color: #f1e3c4; }
+.partners-card, .studio-card { scroll-margin-top: 12px; }
+
+@media (max-width: 365px) { .portrait-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .portrait-option { flex-direction: row; justify-content: flex-start; padding: 6px 8px; text-align: left; } .portrait-option small { display: none; } .portrait-check { top: 50%; right: 8px; transform: translateY(-50%); } }

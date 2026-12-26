@@ -1,0 +1,88 @@
+{
+  "name": "句点物语 · 放课后的英语社",
+  "short_name": "句点物语",
+  "description": "一部可以玩的校园英语 Galgame：跟三位社团伙伴一起读故事、练表达，在 English Night 上说出台词。还有中译英逐块精讲、系统课程、实战练习和实时口语跟读。完全免费，开源，无广告。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#1e2d26",
+  "background_color": "#f5f1e7",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "id": "./",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "继续故事",
+      "short_name": "故事",
+      "url": "./index.html#/home",
+      "description": "回到放课后的英语社",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "拆句台",
+      "short_name": "拆句",
+      "url": "./index.html#/lab",
+      "description": "中译英并逐块精讲",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "对戏间",
+      "short_name": "对戏",
+      "url": "./index.html#/voice",
+      "description": "实时跟读评分",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "社团特训",
+      "short_name": "特训",
+      "url": "./index.html#/courses",
+      "description": "系统课程与实战练习",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

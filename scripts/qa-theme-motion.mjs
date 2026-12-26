@@ -1,0 +1,43 @@
+import { launch, newPage, buildSeed, setState, gotoTab, shot } from './qa-helpers.mjs';
+const browser=await launch(); const page=await newPage(browser);
+await setState(page, buildSeed()); await gotoTab(page,'/settings'); await page.waitForSelector('.settings-page'); await page.waitForTimeout(400);
+console.log('theme entry:', (await page.locator('.theme-entry-btn').innerText()).replace(/\n+/g,' | ').slice(0,120));
+console.log('nav:', {items:await page.locator('.bottom-nav .nav-item').count(), active:await page.locator('.bottom-nav .nav-item.active .nav-label').innerText(), glider:await page.locator('.nav-glider').evaluate(el=>el.style.getPropertyValue('--nav-index'))});
+await page.locator('.theme-entry-btn').click(); await page.waitForSelector('.theme-page'); await page.waitForTimeout(450);
+console.log('theme page:', {h1:await page.locator('.theme-head h1').innerText(), cards:await page.locator('.theme-card').count(), theme:await page.evaluate(()=>document.documentElement.dataset.theme)});
+await page.locator('.theme-card').filter({hasText:'樱花信笺'}).click(); await page.waitForTimeout(500);
+const sakura=await page.evaluate(()=>({theme:document.documentElement.dataset.theme, paper:getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(), ink:getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(), stored:JSON.parse(localStorage.getItem('judian.theme.v1')||'null'), bg:getComputedStyle(document.querySelector('.app-frame')).backgroundColor}));
+console.log('sakura applied:', JSON.stringify(sakura));
+if(sakura.theme!=='sakura'||sakura.paper!=='#fbf1ef'||sakura.stored?.id!=='sakura') throw new Error('sakura theme apply failed');
+await page.reload({waitUntil:'networkidle'}); await page.waitForSelector('.theme-page'); await page.waitForTimeout(500);
+console.log('after reload:', await page.evaluate(()=>({theme:document.documentElement.dataset.theme, paper:getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()})), '| active card:', await page.locator('.theme-card.active strong').innerText());
+await gotoTab(page,'/home'); await page.waitForTimeout(600); const homeBg=await page.evaluate(()=>getComputedStyle(document.querySelector('.app-frame')).backgroundColor); console.log('home themed bg:', homeBg, '| glider index:', await page.locator('.nav-glider').evaluate(el=>el.style.getPropertyValue('--nav-index')));
+await page.locator('.bottom-nav .nav-item').filter({hasText:'酒馆'}).click(); await page.waitForSelector('.tavern-page'); await page.waitForTimeout(650);
+const navAfter=await page.evaluate(()=>{ const g=document.querySelector('.nav-glider'); return {active:document.querySelector('.bottom-nav .nav-item.active .nav-label')?.textContent, index:document.querySelector('.nav-glider')?.style.getPropertyValue('--nav-index'), transform:getComputedStyle(g).transform, hasRipple:!!document.querySelector('.tap-ripple')}; });
+console.log('nav click:', JSON.stringify(navAfter)); if(navAfter.active!=='酒馆' || navAfter.index!=='2') throw new Error('nav state wrong');
+await page.waitForTimeout(700); await page.locator('.bottom-nav .nav-item').filter({hasText:'酒馆'}).click(); await page.waitForTimeout(300);
+await gotoTab(page,'/theme'); await page.waitForTimeout(400); await page.locator('.theme-card').filter({hasText:'自定义主题'}).click(); await page.waitForTimeout(450);
+const setColor=async(index,hex)=>{ await page.evaluate(({index,hex})=>{ const el=document.querySelectorAll('.theme-color-input input[type=color]')[index]; const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; setter.call(el,hex); el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }, {index,hex}); await page.waitForTimeout(220); };
+await setColor(0,'#ffe9f0'); await setColor(2,'#9a7be0'); await setColor(1,'#332433');
+const custom=await page.evaluate(()=>({theme:document.documentElement.dataset.theme,paper:getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(),lime:getComputedStyle(document.documentElement).getPropertyValue('--lime').trim(),stored:JSON.parse(localStorage.getItem('judian.theme.v1')||'null')}));
+console.log('custom applied:', JSON.stringify(custom)); if(custom.theme!=='custom'||custom.paper!=='#ffe9f0'||custom.lime!=='#9a7be0') throw new Error('custom theme apply failed');
+await setColor(0,'#000000'); const softened=await page.evaluate(()=>JSON.parse(localStorage.getItem('judian.theme.v1')||'null').custom.bg); console.log('dark bg guard:', softened, '| input value:', await page.locator('.theme-color-input input[type=color]').nth(0).inputValue()); if(softened==='#000000') throw new Error('dark bg not softened');
+await setColor(1,softened); await page.waitForTimeout(200);
+console.log('low contrast warning:', await page.locator('.theme-contrast.is-warn').count(), '| ratio text:', (await page.locator('.theme-contrast').innerText()).replace(/\n+/g,' '));
+await page.locator('.theme-contrast button').click(); await page.waitForTimeout(350); console.log('fixed contrast:', await page.locator('.theme-contrast.is-good').count(), '| ratio:', (await page.locator('.theme-contrast').innerText()).replace(/\n+/g,' '));
+await page.locator('.theme-idea').filter({hasText:'海盐薄荷'}).click(); await page.waitForTimeout(400); console.log('idea applied:', await page.evaluate(()=>JSON.parse(localStorage.getItem('judian.theme.v1')||'null').custom));
+await page.reload({waitUntil:'networkidle'}); await page.waitForSelector('.theme-page'); await page.waitForTimeout(450); console.log('custom persisted:', await page.evaluate(()=>document.documentElement.dataset.theme), '| palette:', await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()));
+// ripple behaviour + preset switch through click
+const target=page.locator('.theme-card').filter({hasText:'暮色书页'}); await target.click(); const rippleAfterClick=await page.locator('.tap-ripple').count(); await page.waitForTimeout(850);
+const rippleGone=await page.locator('.tap-ripple').count(); const paperBack=await page.evaluate(()=>({theme:document.documentElement.dataset.theme, inline:!!document.documentElement.style.getPropertyValue('--paper'), stored:JSON.parse(localStorage.getItem('judian.theme.v1')||'null').id}));
+console.log('ripple:', {rippleAfterClick, rippleGone}, '| back to paper:', JSON.stringify(paperBack)); if(paperBack.theme!=='paper'||paperBack.stored!=='paper'||paperBack.inline) throw new Error('paper restore failed');
+// reduced motion
+await page.emulateMedia({reducedMotion:'reduce'}); await gotoTab(page,'/home'); await page.waitForTimeout(350);
+const reduced=await page.evaluate(()=>{ const el=document.querySelector('.page-enter'); const anim=el?getComputedStyle(el).animationName:null; const btn=document.querySelector('.quick-card'); if(btn){ btn.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerType:'mouse',button:0,clientX:20,clientY:20})); } return {anim,ripple:document.querySelectorAll('.tap-ripple').length}; });
+console.log('reduced motion:', JSON.stringify(reduced)); await page.emulateMedia({reducedMotion:'no-preference'});
+// onboarding should ignore the saved theme and keep the default paper palette
+await page.evaluate(()=>{ localStorage.setItem('judian.theme.v1', JSON.stringify({ id: 'sakura', custom: { bg:'#fff3e4', ink:'#33291f', accent:'#e5a85f' } })); const st=JSON.parse(localStorage.getItem('judian.progress.v1')); st.profile.onboarded=false; localStorage.setItem('judian.progress.v1', JSON.stringify(st)); });
+await page.reload({waitUntil:'networkidle'}); await page.waitForSelector('.onboarding-screen'); await page.waitForTimeout(450);
+const onboard=await page.evaluate(()=>{ const el=document.querySelector('.onboarding-screen'); const cs=getComputedStyle(el); return {theme:document.documentElement.dataset.theme, bg:cs.backgroundColor, bgImage:cs.backgroundImage.slice(0,70), color:cs.color}; });
+await shot(page,'qa-onboarding-under-sakura'); console.log('onboarding under sakura (should stay default ink/gradient):', JSON.stringify(onboard)); if(onboard.color!=='rgb(28, 41, 35)') throw new Error('onboarding theme reset failed');
+console.log('errors', JSON.stringify(page._errors.slice(0,10))); await browser.close();

@@ -1,0 +1,54 @@
+{
+  "name": "judian-story",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "句点物语 · 一部可以玩的免费开源校园英语 Galgame（高中英语学习 PWA）",
+  "keywords": [
+    "english-learning",
+    "galgame",
+    "visual-novel",
+    "pwa",
+    "open-source",
+    "education",
+    "high-school"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -p tsconfig.app.json --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit --pretty false"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.2.5",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
+    "compromise": "^14.22.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.49.1",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mujinhua416/judian-story.git"
+  },
+  "homepage": "https://github.com/mujinhua416/judian-story#readme",
+  "bugs": {
+    "url": "https://github.com/mujinhua416/judian-story/issues"
+  },
+  "author": "mujinhua416"
+}

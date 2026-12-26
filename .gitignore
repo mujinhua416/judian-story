@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.local
+.vite/
+test-results/
+playwright-report/
+.qa/
+*.log
+.DS_Store
+.tooling/
+.build/
+android/assets/www/
+release/*.idsig
+.env
+.env.*
+!.env.example

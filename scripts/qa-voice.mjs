@@ -1,0 +1,24 @@
+import { launch, newPage, buildSeed, setState, gotoTab, shot, noErrors } from './qa-helpers.mjs';
+const browser = await launch();
+const page = await newPage(browser);
+await page.addInitScript("class FakeRecognition {\n  constructor() { this.lang = ''; this.continuous = false; this.interimResults = false; this.maxAlternatives = 1; this.onresult = null; this.onerror = null; this.onend = null; this.onstart = null; }\n  start() {\n    this.onstart?.();\n    const full = window.__fakeTranscript || 'I would love to give it a try.';\n    let i = 0;\n    this.timer = setInterval(() => {\n      i = Math.min(full.length, i + Math.max(3, Math.ceil(full.length / 6)));\n      const isFinal = i >= full.length;\n      const result = [{ transcript: full.slice(0, i) }]; result.isFinal = isFinal;\n      const results = [result]; results.length = 1;\n      this.onresult?.({ resultIndex: 0, results });\n      if (isFinal) { clearInterval(this.timer); setTimeout(() => this.onend?.(), 140); }\n    }, 130);\n  }\n  stop() { clearInterval(this.timer); setTimeout(() => this.onend?.(), 80); }\n  abort() { clearInterval(this.timer); }\n}\nObject.defineProperty(window, 'SpeechRecognition', { value: FakeRecognition, configurable: true, writable: true });\nwindow.__fakeTranscript = \"I'd love to give it a try.\";\n");
+await setState(page, buildSeed({ voiceDraft: { en: "I'd love to give it a try.", zh: '我很想试一试。' } }));
+await gotoTab(page, '/voice');
+console.log('stage english:', await page.locator('.voice-english').innerText());
+console.log('custom chip first:', await page.locator('.voice-script-chip').first().innerText());
+await page.locator('.mic-button').click();
+await page.waitForTimeout(350);
+console.log('mic status while listening:', await page.locator('.mic-status').innerText(), '| live:', (await page.locator('.live-caption').innerText()).replace(/\n+/g,' | '));
+await shot(page, 'qa-voice-listening');
+await page.waitForSelector('.voice-result', {timeout:6000}); await page.waitForTimeout(450);
+console.log('result:', (await page.locator('.voice-result').innerText()).slice(0,420).replace(/\n+/g,' | '));
+await shot(page, 'qa-voice-result');
+const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('judian.progress.v1')));
+console.log('after voice:', JSON.stringify({voiceBest:saved.daily[Object.keys(saved.daily)[0]].voiceBest, xp:saved.xp, sessions:saved.voiceSessions, last:saved.voiceHistory.slice(-1)}));
+// 再读一次 with a worse transcript
+await page.evaluate(()=>{ window.__fakeTranscript = "I would love to give it a try"; });
+await page.getByRole('button', {name:/再读一次/}).click(); await page.waitForTimeout(150);
+await page.waitForSelector('.voice-result', {timeout:6000}); await page.waitForTimeout(250);
+console.log('result 2 score:', await page.locator('.voice-score strong').innerText());
+console.log('errors', JSON.stringify(page._errors.slice(0,8)));
+await browser.close();
